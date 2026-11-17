@@ -1,5 +1,3 @@
-# Supported formats and geometry
-
 mesh2gltf reads OBJ (`.obj`) and VRML (`.wrl`, `.vrml`). This page covers how each input is interpreted; data it can't represent is omitted with a counted warning, and input that would give wrong geometry is rejected. The resulting glTF is described in [Canonical glTF profile](Canonical-glTF-profile).
 
 ## OBJ

@@ -1,5 +1,3 @@
-# Resource usage comparison
-
 mesh2gltf moves geometry off the heap to a memory-mapped disk workspace. That tradeoff matters most when a mesh's working data would consume too much RAM in an importer that retains it in memory. Existing PNG/JPEG textures can also be transferred without decoding all their pixels. Image conversion has a different memory cost; see [Images](Images).
 
 The examples below illustrate those tradeoffs against [obj2gltf](https://github.com/CesiumGS/obj2gltf) and [Blender](https://www.blender.org/). They are four synthetic workloads on one workstation, with one recorded run per configuration. **They are not a neutral benchmark or a general speed ranking.**

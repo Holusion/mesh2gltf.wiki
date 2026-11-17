@@ -1,5 +1,3 @@
-# Development
-
 ```sh
 cargo fmt --check
 RUSTFLAGS='-D warnings' cargo build --locked

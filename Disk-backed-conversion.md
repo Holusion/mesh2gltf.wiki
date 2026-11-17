@@ -1,5 +1,3 @@
-# Disk-backed conversion
-
 For practical examples against other tools, see the [resource usage comparison](Resource-usage-comparison).
 
 A large mesh needs random access: faces refer to positions, texture coordinates and normals declared elsewhere in the source. mesh2gltf writes these attributes to temporary files, then maps those files into its address space. Geometry can therefore outgrow RAM while remaining available for direct lookup.

@@ -1,5 +1,3 @@
-# How it works
-
 mesh2gltf keeps geometry in files in a private disk workspace. It reads the source sequentially, then uses memory-mapped access to those files while building glTF. This allows a single object or primitive to exceed available RAM without holding the whole mesh on the heap.
 
 ## Conversion and memory use

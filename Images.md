@@ -1,5 +1,3 @@
-# Image formats and texture handling
-
 ## Supported formats
 
 Supported conversion inputs include BMP, TGA, TIFF, WebP, GIF, PNM, HDR, DDS, ICO, QOI and EXR, in addition to JPG/PNG. Unsupported codecs, missing files and corrupt input images are errors. Animation is reduced to the decoded image/frame.

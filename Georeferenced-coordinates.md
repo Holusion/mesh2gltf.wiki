@@ -1,5 +1,3 @@
-# Georeferenced coordinates
-
 ## Source precision
 
 Position decimals, including scientific notation, are parsed directly into signed 64-bit fixed-point integers with ten fractional digits. Values beyond ten fractional digits round to the nearest fixed-point unit, ties away from zero. The supported range is approximately ±922 million source units.

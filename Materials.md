@@ -1,5 +1,3 @@
-# Material approximations
-
 Phong and PBR cannot be matched exactly. The conversion policy is intentionally explicit:
 
 ## Phong-to-PBR mapping

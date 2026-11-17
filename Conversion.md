@@ -1,5 +1,3 @@
-# Conversion
-
 mesh2gltf converts OBJ or VRML IndexedFaceSet geometry into glTF 2.0 JSON with an external `.bin` buffer. Textures are referenced, copied or converted to PNG. The [README](https://github.com/Holusion/mesh2gltf#convert-a-model) contains the complete command reference and examples.
 
 ## Supported formats and geometry
