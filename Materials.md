@@ -4,7 +4,7 @@ Phong and PBR cannot be matched exactly. The conversion policy is intentionally 
 
 | Source | glTF mapping |
 | --- | --- |
-| `Kd` | Linear `baseColorFactor`; default `[0.8, 0.8, 0.8]` |
+| `Kd` | Linear `baseColorFactor`; default `[0.8, 0.8, 0.8]`. [Vertex colors](Canonical-glTF-profile#vertex-colors) replace it on faces without a texture |
 | `map_Kd` | sRGB base-color texture, multiplied by `Kd`; [image policy](Images), URI escaped. Options: see below |
 | `Ns` | Approximate perceptual roughness `(2 / (Ns + 2))^(1/4)` |
 | `Ks` | `KHR_materials_specular`, interpreted approximately as normal-incidence reflectance |

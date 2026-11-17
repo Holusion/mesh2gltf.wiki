@@ -57,13 +57,13 @@ The geometry heap is bounded by one face plus small records per key. Metadata re
 
 ## 1. Stream the source into workspace files
 
-OBJ is read once into separate position, UV and normal spools, a color spool when needed, and a sequential face spool. A spool is a temporary file written in source order. Negative indices are resolved as they appear; positive references are checked against the final attribute counts. The completed attribute spools are then memory-mapped.
+OBJ is read once into separate position, UV and normal spools, a color spool when needed, and a sequential face spool. The color spool has one record per position, NaN for a position without a color, so that its faces can keep their material. A spool is a temporary file written in source order. Negative indices are resolved as they appear; positive references are checked against the final attribute counts. The completed attribute spools are then memory-mapped.
 
-VRML first streams through an IndexedFaceSet reader into temporary OBJ/MTL files. Those files follow the same pipeline, preserving the [fixed-point coordinate path](Georeferenced-coordinates) at the cost of extra disk space and I/O.
+VRML first streams through an IndexedFaceSet reader into temporary OBJ/MTL files. Coordinates, colors and index arrays are spooled per shape, since their fields can come in any order, and written out when the shape ends. Those files follow the same pipeline, preserving the [fixed-point coordinate path](Georeferenced-coordinates) at the cost of extra disk space and I/O.
 
 ## 2. Group faces and generate missing normals
 
-Faces are grouped by object, material and UV layout so each combination can become one glTF primitive. Objects are already contiguous in the face spool. When materials interleave within an object, a counting sort writes a second, mapped face spool that makes each combination contiguous while preserving its face order.
+Faces are grouped by object, material, UV layout and whether they show vertex colors, so each combination can become one glTF primitive. Objects are already contiguous in the face spool. When materials interleave within an object, a counting sort writes a second, mapped face spool that makes each combination contiguous while preserving its face order.
 
 Missing normals require an additional replay of the faces. Their accumulated values live in a read-write mapped spool using 24 bytes per source position. The shading rules are described under [Smoothing](Geometry-and-format-support#smoothing).
 
