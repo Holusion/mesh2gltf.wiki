@@ -10,6 +10,7 @@ mesh2gltf converts large OBJ and VRML meshes to glTF. Installation and the compl
 - [Georeferenced coordinates](Georeferenced-coordinates)
 - [Image formats and texture handling](Images)
 - [Material approximations](Materials)
+- [Canonical glTF profile](Canonical-glTF-profile): the exact shape of every output
 
 ## How it works
 

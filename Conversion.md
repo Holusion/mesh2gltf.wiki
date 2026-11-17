@@ -26,4 +26,10 @@ OBJ/MTL and VRML describe materials differently from glTF's PBR model, so appear
 
 See [Materials](Materials) for the mapping table, texture options and unsupported properties.
 
+## Output format
+
+Every output follows one subset of glTF 2.0: triangle lists with float32 attributes, one external buffer laid out to be read front to back, a flat scene and a small set of material extensions.
+
+See [Canonical glTF profile](Canonical-glTF-profile) for the files, attributes, buffer layout and metadata.
+
 [Documentation home](Home)

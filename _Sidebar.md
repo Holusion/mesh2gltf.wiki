@@ -7,6 +7,7 @@
 - [Georeferenced coordinates](Georeferenced-coordinates)
 - [Image formats and texture handling](Images)
 - [Material approximations](Materials)
+- [Canonical glTF profile](Canonical-glTF-profile)
 
 ## How it works
 

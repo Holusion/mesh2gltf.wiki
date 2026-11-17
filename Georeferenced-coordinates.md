@@ -10,7 +10,7 @@ Position decimals, including scientific notation, are parsed directly into signe
 
 ## Recover the source origin
 
-The origin and original bounds are recorded as decimal strings in `extras.mesh2gltf`. Restore a source position by undoing the optional axis rotation and adding the stored origin. The origin is not applied back as a scene translation, because that would defeat recentering.
+The origin and original bounds are recorded as decimal strings in `extras.mesh2gltf` ([keys](Canonical-glTF-profile#coordinates)). Restore a source position by undoing the optional axis rotation and adding the stored origin. The origin is not applied back as a scene translation, because that would defeat recentering.
 
 ## Axis, units and alignment
 
