@@ -1,5 +1,3 @@
-# Canonical glTF profile
-
 Every mesh2gltf output follows this profile: a subset of glTF 2.0 that later processing can memory-map and read front to back, without handling OBJ or VRML quirks again.
 
 Places where this profile reflects our opinions rather than strict correctness are highlighted **in bold**.
