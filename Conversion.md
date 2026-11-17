@@ -8,7 +8,7 @@ See [Supported formats and geometry](Geometry-and-format-support) for exact cove
 
 ## Georeferencing
 
-Large world coordinates can lose local detail when stored directly as glTF float32 values. `--center` subtracts the source bounding-box center before that conversion and records the origin in metadata. Axis conversion is supported; CRS reprojection and unit conversion are not inferred.
+Large world coordinates can lose local detail when stored directly as glTF float32 values. A model far from 0 compared with its size is detected automatically: its positions are stored relative to a rounded origin, which node translations restore, so it keeps both its detail and its place. `--center` drops that position instead. The origin is recorded in metadata either way. Axis conversion is supported; CRS reprojection and unit conversion are not inferred.
 
 See [Georeferenced coordinates](Georeferenced-coordinates) for precision, origin recovery and alignment of sibling assets.
 

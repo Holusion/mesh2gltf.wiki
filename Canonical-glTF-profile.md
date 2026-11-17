@@ -39,10 +39,11 @@ The `.bin` holds the primitives in JSON order, so it can be mapped once and read
 
 ## Coordinates
 
-World position = origin + node transform × `POSITION`. Positions are float32 offsets from an origin recorded exactly, as decimal text.
+Positions are float32 offsets from an origin recorded exactly, as decimal text. Source position = inverse axis rotation × (node transform × `POSITION`), plus the origin when `centered` is true.
 
 - Units are the source's, **assumed to be metres**.
-- The origin is the center of the whole input's bounding box with `--center`, and 0 otherwise.
+- With `--center`, the origin is the center of the whole input's bounding box, and nodes have no translation.
+- Otherwise, the origin is 0, unless float32 would resolve less than 1/65,536 of the model's largest dimension. It is then the bounding-box center rounded to a power of ten, and **every root node's `translation` is the origin in output axes**, so the model stays in place. See [Georeferenced coordinates](Georeferenced-coordinates#origin-before-float32-conversion).
 - The axes are glTF's: right-handed, Y up. A Z-up source keeps its positions; each root node carries a −90° rotation about X instead.
 
 The root `extras.mesh2gltf` object records the frame:
@@ -50,7 +51,7 @@ The root `extras.mesh2gltf` object records the frame:
 | Key | Value |
 | --- | --- |
 | `origin` | `[x, y, z]` as decimal strings, in source axes and units |
-| `centered` | Whether the origin is the bounding-box center |
+| `centered` | Whether `--center` dropped the origin, rather than node translations restoring it |
 | `sourceBounds` | `min`, `max`, `size`, `center` as decimal strings |
 | `sourceUpAxis` | `"y"` or `"z"` |
 | `coordinateConvention` | Units and CRS, as free text |
