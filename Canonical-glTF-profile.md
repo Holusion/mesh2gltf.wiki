@@ -32,7 +32,7 @@ Every primitive is **an indexed triangle list** (`mode` 4) with float32 attribut
 **Vertex colors replace the diffuse color, and a texture replaces them.** This is the order of VRML97's lighting model ([ISO/IEC 14772-1, 4.14.3, table 4.6](https://www.web3d.org/documents/specifications/14772/V2.0/part1/concepts.html#4.14.3)) and of X3D. OBJ defines none, and glTF multiplies `COLOR_0` into the base color and texture. Multiplying would darken a texture by the colors that photogrammetry exporters bake from that same texture, and darken colors by MTL's default `Kd` of 0.8.
 
 - A face shows vertex colors when it has no texture (no `map_Kd`, or no UVs) and any of its positions has a color. Its other positions are white.
-- Its material is a copy with a white `baseColorFactor` and no texture, named `<name>-vertex-colors`. Alpha and the other factors are kept, and `extras.sourcePhong` still records the source `Kd`.
+- Its material is a copy with a white `baseColorFactor` and no texture, named `<name>-vertex-colors`.
 - A face whose positions have no color keeps its material, even in a file where other positions have one.
 - Vertex colors on textured faces are dropped, with one counted warning. With `--no-color`, they are dropped everywhere, and every face keeps its material.
 - `COLOR_0` holds linear values. OBJ and VRML vertex colors are converted from sRGB.
@@ -54,25 +54,15 @@ Positions are float32 offsets from an origin recorded exactly, as decimal text. 
 - Otherwise, the origin is 0, unless float32 would resolve less than 1/65,536 of the model's largest dimension. It is then the bounding-box center rounded to a power of ten, and **every root node's `translation` is the origin in output axes**, so the model stays in place. See [Georeferenced coordinates](Georeferenced-coordinates#origin-before-float32-conversion).
 - The axes are glTF's: right-handed, Y up. A Z-up source keeps its positions; each root node carries a −90° rotation about X instead.
 
-The root `extras.mesh2gltf` object records the frame:
-
-| Key | Value |
-| --- | --- |
-| `origin` | `[x, y, z]` as decimal strings, in source axes and units |
-| `centered` | Whether `--center` dropped the origin, rather than node translations restoring it |
-| `sourceBounds` | `min`, `max`, `size`, `center` as decimal strings |
-| `sourceUpAxis` | `"y"` or `"z"` |
-| `coordinateConvention` | Units and CRS, as free text |
-
 See [Georeferenced coordinates](Georeferenced-coordinates) for precision and origin recovery.
 
 ## Scene and materials
 
 - One mesh per source object, named after it. Objects without triangles are omitted.
-- **Materials are metallic-roughness** with `baseColorFactor`, `metallicFactor`, `roughnessFactor` and at most a `baseColorTexture`; `emissiveFactor` and `doubleSided` are set. `alphaMode` is `OPAQUE` or `BLEND`. Each keeps its source values in `extras.sourcePhong`.
+- **Materials are metallic-roughness** with `baseColorFactor`, `metallicFactor`, `roughnessFactor` and at most a `baseColorTexture`; `emissiveFactor` and `doubleSided` are set. `alphaMode` is `OPAQUE` or `BLEND`.
 - Faces without UVs whose material has a texture use a copy of the material without it, named `<name>-untextured`. Faces with [vertex colors](#vertex-colors) use a white copy named `<name>-vertex-colors`.
 - Samplers set only `wrapS` and `wrapT`, to `REPEAT` or `CLAMP_TO_EDGE`. **Images are PNG or JPEG**.
-- Extensions used: `KHR_texture_transform` (required when used), `KHR_materials_unlit`, `KHR_materials_specular`, `KHR_materials_ior` and `KHR_materials_transmission`. Primitives carry none.
+- Extensions used (for OBJ imports): `KHR_texture_transform` (required when used), `KHR_materials_unlit`, `KHR_materials_specular`, `KHR_materials_ior` and `KHR_materials_transmission`. Primitives carry none.
 
 See [Materials](Materials) for how source materials map to these.
 
