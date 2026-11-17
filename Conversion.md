@@ -1,10 +1,10 @@
-mesh2gltf converts OBJ or VRML IndexedFaceSet geometry into glTF 2.0 JSON with an external `.bin` buffer. Textures are referenced, copied or converted to PNG. The [README](https://github.com/Holusion/mesh2gltf#convert-a-model) contains the complete command reference and examples.
+mesh2gltf converts OBJ, PLY or VRML IndexedFaceSet geometry into glTF 2.0 JSON with an external `.bin` buffer. Textures are referenced, copied or converted to PNG. The [README](https://github.com/Holusion/mesh2gltf#convert-a-model) contains the complete command reference and examples.
 
 ## Supported formats and geometry
 
-OBJ support includes objects and groups, polygon triangulation, authored or generated normals, UVs and vertex colors. VRML support covers a subset of IndexedFaceSet scenes, rather than a full scene conversion. Unsupported data is generally omitted with a counted warning; cases that would silently place or interpret geometry incorrectly are rejected.
+OBJ support includes objects and groups, polygon triangulation, authored or generated normals, UVs and vertex colors. PLY support covers ASCII and binary meshes with their normals, colors, per-vertex or per-corner UVs and `TextureFile` textures; point clouds are rejected. VRML support covers a subset of IndexedFaceSet scenes, rather than a full scene conversion. Unsupported data is generally omitted with a counted warning; cases that would silently place or interpret geometry incorrectly are rejected.
 
-See [Supported formats and geometry](Geometry-and-format-support) for exact coverage, smoothing, triangulation rules and VRML restrictions.
+See [Supported formats and geometry](Geometry-and-format-support) for exact coverage, smoothing, triangulation rules, PLY properties and VRML restrictions.
 
 ## Georeferencing
 

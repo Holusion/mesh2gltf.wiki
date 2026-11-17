@@ -44,9 +44,13 @@ VRML material defaults are preserved, including zero specular color, shininess 0
 - Non-default `-mm` and `-t` cannot be represented and are ignored with a warning. `-blendu`, `-blendv`, `-cc`, `-texres`, `-boost`, `-bm` and `-imfchan` do not affect a diffuse map and are skipped.
 - Any other option is an error, since its argument count, and so where the path starts, is unknown.
 
+## PLY textures
+
+PLY has no materials. Each `comment TextureFile` becomes one, named like the file, whose texture is the whole base color: its `baseColorFactor` is white. Faces whose file has no `TextureFile`, or whose `texnumber` names none, use a default material, as OBJ faces without `usemtl` do. A face whose UVs were omitted uses an untextured copy, as below.
+
 ## Unsupported properties and missing UVs
 
-Unsupported MTL maps/properties warn explicitly. Missing textures and image formats that cannot be decoded are errors. Faces without UVs cannot sample a texture, and glTF forbids their primitive from referencing one, so they use a copy of their material without the texture, named `<material>-untextured`, as obj2gltf does; a warning counts them. Separate opacity/specular/bump maps are not baked into PBR textures. Both OBJ and VRML UVs have V flipped for glTF's texture convention.
+Unsupported MTL maps/properties warn explicitly. Missing textures and image formats that cannot be decoded are errors. Faces without UVs cannot sample a texture, and glTF forbids their primitive from referencing one, so they use a copy of their material without the texture, named `<material>-untextured`, as obj2gltf does; a warning counts them. Separate opacity/specular/bump maps are not baked into PBR textures. OBJ, PLY and VRML UVs all have V flipped for glTF's texture convention.
 
 ## References
 

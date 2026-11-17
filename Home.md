@@ -1,4 +1,4 @@
-mesh2gltf converts large OBJ and VRML meshes to glTF. Installation and the complete command reference are in the [README](https://github.com/Holusion/mesh2gltf#readme).
+mesh2gltf converts large OBJ, PLY and VRML meshes to glTF. Installation and the complete command reference are in the [README](https://github.com/Holusion/mesh2gltf#readme).
 
 ## Conversion
 

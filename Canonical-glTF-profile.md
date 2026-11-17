@@ -1,4 +1,4 @@
-Every mesh2gltf output follows this profile: a subset of glTF 2.0 that later processing can memory-map and read front to back, without handling OBJ or VRML quirks again.
+Every mesh2gltf output follows this profile: a subset of glTF 2.0 that later processing can memory-map and read front to back, without handling OBJ, PLY or VRML quirks again.
 
 Places where this profile reflects our opinions rather than strict correctness are highlighted **in bold**.
 
@@ -35,7 +35,7 @@ Every primitive is **an indexed triangle list** (`mode` 4) with float32 attribut
 - Its material is a copy with a white `baseColorFactor` and no texture, named `<name>-vertex-colors`.
 - A face whose positions have no color keeps its material, even in a file where other positions have one.
 - Vertex colors on textured faces are dropped, with one counted warning. With `--no-color`, they are dropped everywhere, and every face keeps its material.
-- `COLOR_0` holds linear values. OBJ and VRML vertex colors are converted from sRGB.
+- `COLOR_0` holds linear values. OBJ, PLY and VRML vertex colors are converted from sRGB.
 
 
 ## Buffer layout

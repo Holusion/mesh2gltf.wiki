@@ -7,6 +7,7 @@ A large mesh needs random access: faces refer to positions, texture coordinates 
 ```mermaid
 flowchart TB
     obj["OBJ"] --> read["Stream source records"]
+    ply["PLY"] --> read
     vrml["VRML"] --> intermediate["Temporary OBJ / MTL"]
     intermediate --> read
     read --> attributes["Attribute spools on disk"]
@@ -59,6 +60,8 @@ The geometry heap is bounded by one face plus small records per key. Metadata re
 
 OBJ is read once into separate position, UV and normal spools, a color spool when needed, and a sequential face spool. The color spool has one record per position, NaN for a position without a color, so that its faces can keep their material. A spool is a temporary file written in source order. Negative indices are resolved as they appear; positive references are checked against the final attribute counts. The completed attribute spools are then memory-mapped.
 
+PLY is read once into the same spools, from either an ASCII or a binary body. Per-corner texture coordinates are deduplicated by value as they stream past, using the same sparse mapped table as vertex deduplication (step 3), so the UV spool holds one record per distinct position and UV pair. Its seam file starts at an estimate and doubles when needed.
+
 VRML first streams through an IndexedFaceSet reader into temporary OBJ/MTL files. Coordinates, colors and index arrays are spooled per shape, since their fields can come in any order, and written out when the shape ends. Those files follow the same pipeline, preserving the [fixed-point coordinate path](Georeferenced-coordinates) at the cost of extra disk space and I/O.
 
 ## 2. Group faces and generate missing normals
@@ -93,7 +96,7 @@ Temporary workspace files are removed on success or error unless `--keep-tmp` is
 Allow disk space for source attribute and face spools, deduplication tables, generated binary geometry and any converted images. Additional space depends on the source:
 
 - Interleaved materials need a second face spool for grouping.
-- UV and normal seams add entries to the seam table.
+- UV and normal seams add entries to the seam table, and PLY per-corner UVs one more table while they are read.
 - Missing normals need the 24-byte-per-position normal spool.
 - VRML needs intermediate OBJ/MTL files.
 
@@ -105,6 +108,6 @@ If the disk fills while generated smooth normals are being written through their
 
 ## Input limits
 
-To bound individual parsing operations, OBJ statements (including lines joined by a trailing `\`) and VRML tokens are limited to 1 MiB, VRML nesting to 1,024 levels, and polygons to 4,096 corners. Oversized records are rejected explicitly.
+To bound individual parsing operations, OBJ statements (including lines joined by a trailing `\`) and VRML tokens are limited to 1 MiB, PLY headers to 1 MiB and ASCII PLY values to 256 bytes, VRML nesting to 1,024 levels, and polygons to 4,096 corners. Oversized records are rejected explicitly.
 
 [How it works](How-it-works) · [Documentation home](Home)
