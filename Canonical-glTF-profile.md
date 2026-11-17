@@ -37,6 +37,7 @@ Every primitive is **an indexed triangle list** (`mode` 4) with float32 attribut
 - Vertex colors on textured faces are dropped, with one counted warning. With `--no-color`, they are dropped everywhere, and every face keeps its material.
 - `COLOR_0` holds linear values. OBJ and VRML vertex colors are converted from sRGB.
 
+
 ## Buffer layout
 
 The `.bin` holds the primitives in JSON order, so it can be mapped once and read front to back. For each primitive:
