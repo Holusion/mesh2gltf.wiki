@@ -1,4 +1,4 @@
-mesh2gltf converts OBJ, PLY or VRML IndexedFaceSet geometry into glTF 2.0 JSON with an external `.bin` buffer. Textures are referenced, copied or converted to PNG. The [README](https://github.com/Holusion/mesh2gltf#convert-a-model) contains the complete command reference and examples.
+mesh2gltf converts OBJ, PLY or VRML IndexedFaceSet geometry into glTF 2.0 JSON with an external `.bin` buffer, or into a single GLB file. Textures are referenced, copied or converted to PNG, or embedded in the GLB. The [README](https://github.com/Holusion/mesh2gltf#convert-a-model) contains the complete command reference and examples.
 
 ## Supported formats and geometry
 
@@ -26,7 +26,7 @@ See [Materials](Materials) for the mapping table, texture options and unsupporte
 
 ## Output format
 
-Every output follows one subset of glTF 2.0: triangle lists with float32 attributes, one external buffer laid out to be read front to back, a flat scene and a small set of material extensions.
+Every output follows one subset of glTF 2.0: triangle lists with float32 attributes, one buffer laid out to be read front to back (the external `.bin`, or the GLB's binary chunk), a flat scene and a small set of material extensions.
 
 See [Canonical glTF profile](Canonical-glTF-profile) for the files, attributes, buffer layout and metadata.
 

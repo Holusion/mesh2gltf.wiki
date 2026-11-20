@@ -16,7 +16,7 @@ flowchart TB
     group --> replay["Replay faces and generate missing normals,<br/>then triangulate and deduplicate"]
     attributes -->|"Memory-mapped lookups"| replay
     replay --> binary["Write vertices and indices"]
-    binary --> output["Publish .bin and textures,<br/>then .gltf"]
+    binary --> output["Publish .bin and textures,<br/>then .gltf, or one .glb"]
 ```
 
 The diagram follows geometry through the workspace. Image handling runs alongside this path; its policies are described in [Images](Images). Each stage reads or writes files instead of collecting the whole mesh in a heap-owned data structure.
@@ -88,6 +88,8 @@ The cut-off follows glTF's reservation of each index type's maximum value for pr
 ## 4. Publish the output and clean up
 
 Geometry is assembled in the private workspace before publication. The glTF JSON is written last, after its binary and any copied or converted textures. Existing output files are never overwritten. Publication of several files is not an atomic filesystem transaction; on a failed import, cleanup removes only output files created by that import.
+
+A `.glb` is one file written in a single sequential pass. Its header records the total length, so every length is settled first: the geometry's from the workspace, each image's from its file. The JSON is serialized in memory, where it grows with objects and materials, not faces. The geometry is then copied from the workspace and each image appended after it, 4-byte aligned.
 
 Temporary workspace files are removed on success or error unless `--keep-tmp` is set.
 

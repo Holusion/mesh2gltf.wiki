@@ -4,10 +4,11 @@ Places where this profile reflects our opinions rather than strict correctness a
 
 ## Files
 
-- One `.gltf` JSON file, one external `<stem>.bin` as its only buffer, and texture files. **No GLB and no data URIs**.
-- Every `uri` is a relative path with no scheme, percent-encoded per path segment.
+- One `.gltf` JSON file, one external `<stem>.bin` as its only buffer, and texture files. Or, for an output ending in `.glb`, one GLB file whose binary chunk is the only buffer. **No data URIs**.
+- In a `.gltf`, every `uri` is a relative path with no scheme, percent-encoded per path segment.
 - Copied or converted images are named `<stem>_texture_<n>.<ext>`, next to the `.gltf`. Images kept in place keep their names and stay inside the output folder unless `--trusted` is set, in which case a `uri` can start with `..`. See [Images](Images).
-- The `.bin` can exceed 4 GiB: read its lengths and offsets as 64-bit values.
+- In a `.glb`, every image is a buffer view with a `mimeType`, 4-byte aligned after the geometry, and nothing else is written beside the file.
+- The `.bin` can exceed 4 GiB: read its lengths and offsets as 64-bit values. A `.glb` can't, since the container's lengths are 32-bit. A larger model fails (exit code 1) rather than being split.
 
 ## Geometry
 
@@ -40,7 +41,7 @@ Every primitive is **an indexed triangle list** (`mode` 4) with float32 attribut
 
 ## Buffer layout
 
-The `.bin` holds the primitives in JSON order, so it can be mapped once and read front to back. For each primitive:
+The `.bin`, or a GLB's binary chunk, holds the primitives in JSON order, so it can be mapped once and read front to back. For each primitive:
 
 1. One interleaved vertex view (`target` 34962) with `byteStride` set: position at offset 0, normal at 12, then the UV and the color when present. The stride is 24, 32 with a UV, 36 with a color, or 44 with both.
 2. Directly after it, the index view (`target` 34963).
