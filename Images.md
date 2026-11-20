@@ -1,6 +1,6 @@
 ## Supported formats
 
-Supported conversion inputs include BMP, TGA, TIFF, WebP, GIF, PNM, HDR, DDS, ICO, QOI and EXR, in addition to JPG/PNG. Unsupported codecs, missing files and corrupt input images are errors. Animation is reduced to the decoded image/frame.
+Supported conversion inputs include BMP, TGA, TIFF, WebP, GIF, PNM, HDR, DDS, ICO, QOI and EXR, in addition to JPG/PNG. Unsupported codecs, missing files and corrupt input images are errors. A texture whose written path leads nowhere is first looked for by name beside the file referring to it, unless `--exact-paths` is set; see [Models from other people](https://github.com/Holusion/mesh2gltf#models-from-other-people). Animation is reduced to the decoded image/frame.
 
 ## Reference or copy source textures
 
